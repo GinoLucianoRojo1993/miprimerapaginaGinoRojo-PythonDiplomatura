@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Buscar Post</h2>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+</form>
+
+{% if resultados is not None %}
+    <h3>Resultados para: "{{ termino }}"</h3>
+    {% if resultados %}
+        <ul>
+        {% for post in resultados %}
+            <li>
+                <strong>{{ post.titulo }}</strong> - {{ post.autor.nombre }}
+                <p>{{ post.contenido|truncatechars:150 }}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No se encontraron posts.</p>
+    {% endif %}
+{% endif %}
+{% endblock content %}
